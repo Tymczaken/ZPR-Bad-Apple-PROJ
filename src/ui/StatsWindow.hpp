@@ -6,7 +6,7 @@ struct SimulationStats;
 
 class StatsWindow {
 public:
-    void draw(SimulationStats& );
+    void draw(const SimulationStats& stats);
 };
 
 }  // namespace traffic

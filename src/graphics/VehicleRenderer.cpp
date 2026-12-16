@@ -1,4 +1,5 @@
 #include "graphics/MapRenderer.hpp"
+#include "graphics/VehicleRenderer.hpp"
 
 #include <SFML/Graphics/RenderTarget.hpp>
 
@@ -8,10 +9,11 @@
 
 namespace traffic {
 
-void MapRenderer::draw(sf::RenderTarget& /*target*/, const Graph& /*graph*/) const {
+void VehicleRenderer::draw(sf::RenderTarget& /*target*/, const Graph& /*graph*/) const {
     // TODO: edges as thick lines (roads vs tracks), nodes, traffic light dots, tram stops
 }
 
-void draw(sf::RenderTarget& target, const SimulationEngine& engine) const;
+void VehicleRenderer::draw(sf::RenderTarget& target, const SimulationEngine& engine) const{
+}
 
 }  // namespace traffic
