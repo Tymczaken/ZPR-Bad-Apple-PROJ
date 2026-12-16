@@ -1,0 +1,5 @@
+Import('test_env', 'core_lib', 'pugixml_lib')
+
+unit_tests = test_env.Program('unit_tests', Glob('*.cpp'), LIBS=[core_lib, pugixml_lib])
+
+Return('unit_tests')

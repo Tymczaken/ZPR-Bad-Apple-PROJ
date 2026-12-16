@@ -1,0 +1,17 @@
+Import('core_env', 'gui_env', 'imgui_lib', 'pugixml_lib')
+
+
+def sources(*dirs):
+    return [f for d in dirs for f in Glob(d + '/*.cpp')]
+
+
+# Everything that must NOT depend on SFML/ImGui goes into the core library.
+core_lib = core_env.StaticLibrary('traffic_core', sources(
+    'graphNetwork', 'routeFinding', 'simulationAndEntities', 'historyData',
+    'dataCollection', 'editor', 'ioFromOSM'))
+
+# Link order matters for GCC: users before the libraries they use.
+app = gui_env.Program('traffic_sim', sources('app', 'graphics', 'ui'),
+                      LIBS=[core_lib, imgui_lib, pugixml_lib] + gui_env.get('LIBS', []))
+
+Return('core_lib', 'app')
