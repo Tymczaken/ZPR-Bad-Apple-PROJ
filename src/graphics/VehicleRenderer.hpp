@@ -12,7 +12,6 @@ class SimulationEngine;
 
 class VehicleRenderer {
 public:
-    void draw(sf::RenderTarget& target, const Graph& graph) const;
 	void draw(sf::RenderTarget& target, const SimulationEngine& engine) const;
 
 };

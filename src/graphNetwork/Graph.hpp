@@ -16,7 +16,6 @@ public:
     NodeId addNode(Vec2 position, NodeKind kind = NodeKind::Intersection);
     EdgeId addEdge(NodeId from, NodeId to, SurfaceType surface);
 
-    // Returned pointers are invalidated by the next addNode/addEdge.
     const Node* findNode(NodeId id) const;
     const Edge* findEdge(EdgeId id) const;
     Edge* findEdge(EdgeId id);
